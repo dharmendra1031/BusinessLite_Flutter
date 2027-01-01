@@ -12,3 +12,12 @@ Offline-first desktop software for small businesses. Flutter Windows is the init
 Start with a small working prototype: Product Master, simple unit selection and packaging conversion, point of sale, and 80 mm receipt printing. Verify financial and stock consistency, keyboard operation and performance before expanding scope.
 
 The existing BusinessLite WPF project remains separate and unchanged. No existing customer database is to be overwritten or imported by this prototype. Use synthetic test data and preserve the existing business rules where applicable.
+
+## Development design baseline
+
+1. [Roadmap and architecture (Flutter + GetX)](docs/01-ROADMAP.md)
+2. [Database and business rules](docs/02-DATABASE-AND-BUSINESS-RULES.md)
+3. [Screens and UX](docs/03-SCREENS-AND-UX.md)
+4. [Testing and release](docs/04-TESTING-AND-RELEASE.md)
+
+Planning only. No runnable Flutter application or completed tests yet. Next: review the documents, then implement the Windows feasibility proof.
