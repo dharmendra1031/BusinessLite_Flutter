@@ -36,7 +36,9 @@ No real customer databases, payment accounts or private keys in tests. Test fixt
 | C02 | Anonymous credit, overpayment, inactive party | Rejection without data change |
 | I01 | Billing-only / tracked vs untracked item | Disabled modules skipped, no negative tracked stock |
 | I02 | Opening, adjustment, sale, purchase, return | Exact quantity, source links, valuation and unknown cost |
-| I03 | Two businesses/branches, stale session | No cross-scope access; correct stock/numbering |\n| I04 | Windows and Android sell last tracked item simultaneously | One valid post, no oversell; shared inventory and unique invoice number |\n| I05 | Windows posts a sale, Android collects/returns; disconnected/reconnect | Same live balances, one authoritative result; no false success |
+| I03 | Two businesses/branches, stale session | No cross-scope access; correct stock/numbering |
+| I04 | Windows and Android sell last tracked item simultaneously | One valid post, no oversell; shared inventory and unique invoice number |
+| I05 | Windows posts a sale, Android collects/returns; disconnected/reconnect | Same live balances, one authoritative result; no false success |
 | B01 | Cash/UPI/credit purchase and supplier payment | Stock, payable, tender, price revision atomic |
 | B02 | Partial PO receipt & purchase return when enabled | Cannot over-receive or double return |
 | R01 | Partial/full return after credit or split sale | Original untouched, debt reduction, refund allocation, correct restock |
