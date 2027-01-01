@@ -1,6 +1,6 @@
 # Database and financial rules
 
-Design baseline from [WPF Schema.sql at 82cf817](https://github.com/dharmendra1031/BusinessLite/blob/82cf817baa72563823dc5c5dc2529c9409c4b73a/src/BusinessLite.Core/Database/Schema.sql), including the later documented cash-round-off behavior. Reuse its logical model and names wherever compatible; do not copy a live database or blindly reuse older schema versions. The actual Flutter DDL is a Phase 2 deliverable after Windows SQLite proof.
+Design baseline from [WPF Schema.sql at 82cf817](https://github.com/dharmendra1031/BusinessLite/blob/82cf817baa72563823dc5c5dc2529c9409c4b73a/src/BusinessLite.Core/Database/Schema.sql), including the later documented cash-round-off behavior. Reuse its logical model and names wherever compatible; do not copy a live database or blindly reuse older schema versions. The actual Flutter DDL is a Phase 2 deliverable after Windows and Android SQLite proof. Each install has its own local database and device identity initially; do not copy DB files between devices to simulate sync. A future shared-data design must define an authoritative device/server, conflicts, global IDs, offline posting, number allocation and stock/financial reconciliation before implementation.
 
 ## Reference table inventory
 
