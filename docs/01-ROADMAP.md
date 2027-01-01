@@ -72,7 +72,7 @@ One backend API host (including local Windows service and secure remote access) 
 
 | Phase | Deliverable | Acceptance before advancing |
 | --- | --- | --- |
-| 0 | Documentation and reference inventory | All four documents reviewed; decisions listed; no application code |
+| 0 | Documentation and reference inventory | All five documents reviewed; decisions listed; no application code |
 | 1 | Windows + Android feasibility | Build/launch both clients against one isolated API; concurrent writes and exact arithmetic; basic desktop/mobile layouts; verify PDF/printing and disconnected recovery; no real shop data |
 | 2 | Database foundation | Fresh local server schema, constraints, seeded units, authenticated API, transaction scope, LAN operation, concurrency and backup rules |
 | 3 | Installation, sign-in, business setup | Safe developer commissioning, owner sign-in, shop type/module selection, one location, role checks |
