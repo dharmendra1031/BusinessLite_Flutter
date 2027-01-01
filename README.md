@@ -19,5 +19,6 @@ The existing BusinessLite WPF project remains separate and unchanged. No existin
 2. [Database and business rules](docs/02-DATABASE-AND-BUSINESS-RULES.md)
 3. [Screens and UX](docs/03-SCREENS-AND-UX.md)
 4. [Testing and release](docs/04-TESTING-AND-RELEASE.md)
+5. [Local Wi-Fi and secure remote connectivity](docs/05-CONNECTIVITY.md)
 
 Planning only. No runnable Flutter application or completed tests yet. Next: review the documents, then implement Windows and Android feasibility proofs.
