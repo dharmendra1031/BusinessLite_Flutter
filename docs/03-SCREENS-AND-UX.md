@@ -61,3 +61,7 @@ Shopkeeper who sells 2 samosas cash; customer gives larger note; UPI; customer a
 ## Print and dates
 
 One fixed A4 and one 80mm layout, merchant/logo/contact/header derived from saved receipt profile, correct line units and total/discount/round-off/payments/due, date dd-MM-yyyy hh:mm AM/PM. Customer receipts omit internal details. Printer selection belongs in Settings on the applicable device; printing from another device must not create a second sale. direct print from existing saved document. Check long names, Hindi glyphs, paper margins/cut, multiple pages, empty results and reprint. PDF template data typed, one calculation engine, no duplicated template arithmetic.
+
+## V2 design audit
+
+Follow [UX audit V2](06-UI-UX-AUDIT.md) for the revised baseline, 50 visual states and 68 operator scenarios. The exact-cash desktop form exposes received/change inline; Mixed is a visible option, credit requires customer; mobile hides global navigation during active checkout. Actual counted cash starts blank. Existing forms and shared components implement these states, not a new route per mockup. Do not expose unapproved hold, automatic allocation or expense policies until reviewed.
