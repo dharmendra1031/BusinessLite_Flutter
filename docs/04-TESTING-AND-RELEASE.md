@@ -73,3 +73,5 @@ Start test evidence per commit: what source changed, exact tests and actual outc
 - [WPF low-literacy acceptance](https://github.com/dharmendra1031/BusinessLite/blob/82cf817baa72563823dc5c5dc2529c9409c4b73a/docs/LOW-LITERACY-CLIENT-UX-ACCEPTANCE-V1.md)
 - [Flutter Windows build and distribution](https://docs.flutter.dev/platform-integration/windows/building)
 - [Flutter integration testing](https://docs.flutter.dev/testing/integration-tests)
+
+The [V2 UX matrix](06-UI-UX-AUDIT.md) extends acceptance to 68 design scenarios. Execute the actual UI and authoritative database effects before claiming any scenario passed. Historical screenshots are design mockups only.
