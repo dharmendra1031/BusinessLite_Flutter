@@ -24,7 +24,7 @@ Use a common dark navy sidebar, neutral light content, high-contrast text, large
 | Reports | sales, purchases, stock, customer/supplier due, cash, profit where reliable | Dates, shop filters, summary/details; preview/print/export; no blank pages |
 | Settings | language, printer, shop details, backup/restore, authorized module/roles | Practical technician controls separated from everyday cashier |
 
-Both apps read the same live balances and invoice history from the API. Show clear connection status and refresh affected screens after posting, especially on the other device. Preserve the cart if disconnected; disable posting with a plain explanation until the server is reachable. No fabricated success. Only show allowed modules and routes. No battery warranty/old battery/commission in general product master unless explicitly approved for a battery module. Do not advertise unsupported capabilities.
+Both apps read the same live balances and invoice history from the shop API over LAN or the approved secure remote connection. Show simple connected/local/remote/disconnected indicators. Client switches endpoints only after verifying the same installation identity; never connect to a different shop by guessing. Show clear connection status and refresh affected screens after posting, especially on the other device. Preserve the cart if disconnected; disable posting with a plain explanation until the server is reachable. No fabricated success. Only show allowed modules and routes. No battery warranty/old battery/commission in general product master unless explicitly approved for a battery module. Do not advertise unsupported capabilities.
 
 ## Product Master exact first form
 
@@ -60,4 +60,4 @@ Shopkeeper who sells 2 samosas cash; customer gives larger note; UPI; customer a
 
 ## Print and dates
 
-One fixed A4 and one 80mm layout, merchant/logo/contact/header derived from saved receipt profile, correct line units and total/discount/round-off/payments/due, date dd-MM-yyyy hh:mm AM/PM. Customer receipts omit internal details. Printer selection belongs in Settings; direct print from existing saved document. Check long names, Hindi glyphs, paper margins/cut, multiple pages, empty results and reprint. PDF template data typed, one calculation engine, no duplicated template arithmetic.
+One fixed A4 and one 80mm layout, merchant/logo/contact/header derived from saved receipt profile, correct line units and total/discount/round-off/payments/due, date dd-MM-yyyy hh:mm AM/PM. Customer receipts omit internal details. Printer selection belongs in Settings on the applicable device; printing from another device must not create a second sale. direct print from existing saved document. Check long names, Hindi glyphs, paper margins/cut, multiple pages, empty results and reprint. PDF template data typed, one calculation engine, no duplicated template arithmetic.
