@@ -1,6 +1,6 @@
 # BusinessLite Flutter
 
-Software for small businesses with a Flutter/GetX Windows desktop and Android mobile app. Both clients use the same live shop data via one authoritative API and database. Hosting location (shop LAN or internet) and behaviour when disconnected are separate decisions; no independent financial writes.
+Software for small businesses with a Flutter/GetX Windows desktop and Android mobile app. Both clients use the same live shop data via one authoritative API and database. Both local Wi-Fi (without public internet) and secure remote internet access are required. Proposed V1: one always-on shop Windows host running the API and its local database; no duplicate cloud DB or independent financial writes. Remote use requires the shop host and internet to be available.
 
 ## Branches
 
