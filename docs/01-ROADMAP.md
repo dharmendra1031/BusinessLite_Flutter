@@ -4,9 +4,9 @@ Date: 01-01-2027. Status: design baseline; no application code or runnable datab
 
 ## Product direction
 
-One offline-first Windows application for real Indian counters, usable by a person who cannot read much English. Flutter + GetX is the chosen UI stack. SQLite is local. One product, one codebase, configurable business modules; no per-shop forks. Windows and Android are both product targets; iOS can be validated later. Start with INR and independent offline installations while shared data requirements are confirmed. Multiple businesses and locations remain scoped. Cross-device synchronization is a separate explicitly reviewed decision, not automatic because the UI code is shared.
+One product for real Indian counters, usable by a person who cannot read much English. Flutter + GetX is the chosen UI stack for both Windows and Android; iOS may be validated later. Owner decision 01-01-2027: both apps must show the same live invoices, stock, customer and supplier balances. One authoritative backend API and database, no independent local financial posting; INR initially. Multi-business/location scoped. LAN vs internet hosting remains open. The LAN option can operate without public internet; a disconnected client cannot finalize a financial transaction unless an additional offline-sync protocol is approved.
 
-Keep the existing WPF application and its database intact. Reference its current development commit [82cf817](https://github.com/dharmendra1031/BusinessLite/tree/82cf817baa72563823dc5c5dc2529c9409c4b73a), not outdated design documents alone. Use Anwaar Babjee as a real-shop workflow reference, not as a schema or industry-specific feature list. Fresh Flutter databases only; do not import, delete, or overwrite WPF/customer data.
+Keep the existing WPF application and its database intact. Reference its current development commit [82cf817](https://github.com/dharmendra1031/BusinessLite/tree/82cf817baa72563823dc5c5dc2529c9409c4b73a), not outdated design documents alone. Use Anwaar Babjee as a real-shop workflow reference, not as a schema or industry-specific feature list. Fresh backend database only; do not import, delete, or overwrite WPF/customer data.
 
 ## Technology choice
 
@@ -14,14 +14,14 @@ Keep the existing WPF application and its database intact. Reference its current
 | --- | --- |
 | Desktop and mobile | Flutter stable; Windows x64 with standard runner and Android with standard host. Shared services with separate responsive layouts |
 | UI/state | GetX for routes, feature controller lifecycle, bindings and reactive presentation; standard Flutter Material widgets/theme |
-| Database | SQLite via sqflite_common_ffi on Windows and compatible sqflite DatabaseFactory on Android; common API, explicit bound SQL and transactions |
-| Business rules | Dart services independent of widgets and GetX, port tested rules from WPF rather than copy UI or invent rules |
+| Backend | Proposed ASP.NET Core Web API, one conventional application; reuse tested C# business logic from WPF where compatible, not the WPF UI |\n| Database | Single authoritative DB behind API; SQLite on a single local server or SQL Server for central hosted deployment, decision follows hosting and concurrency requirements. Clients do not connect directly to DB |
+| Business rules | Authoritative C# services independent of controllers and UI; Flutter uses API results/quotes and light presentation formatting, not a second financial engine |
 | Documents | Fixed Dart PDF templates and typed print DTOs, evaluated with pdf + printing; no runtime RDLC manipulation or embedded .NET report engine |
-| Files | Local application data directory, backup to a separate selected location |
-| Licence | Existing signed device/expiry contract is a compatibility target; prove verification and secure Windows key storage before production; no private signing keys in app |
-| CI | Pinned Flutter SDK, lockfile, analyze, Dart tests, SQLite tests, Windows and Android integration tests/builds |
+| Files | Authorized backend storage; client local cache/preferences only, one verified server backup |
+| Licence | Revisit installation/device policy for paired PC/mobile use before release; existing signed expiry contract is reference. Server enforces authorization, no private signing keys in clients |
+| CI | Pinned Flutter SDK, lockfile, analyze, Dart tests, backend DB/API tests, Windows and Android integration tests/builds |
 
-Start with stable versions after dependency and Windows build checks. GetX 4.7.3 was verified as the stable package on 01-01-2027; do not adopt a release candidate by default. See [GetX](https://pub.dev/packages/get), [Flutter Windows setup](https://docs.flutter.dev/platform-integration/windows/setup), [sqflite_common_ffi](https://pub.dev/packages/sqflite_common_ffi), [PDF](https://pub.dev/packages/pdf), [printing](https://pub.dev/packages/printing). Package compatibility with the chosen pinned SDK must be proven by a build, not assumed.
+Start with stable versions after dependency and Windows/Android build checks. GetX 4.7.3 was verified as the stable package on 01-01-2027; do not adopt a release candidate by default. See [GetX](https://pub.dev/packages/get), [Flutter Windows setup](https://docs.flutter.dev/platform-integration/windows/setup), [PDF](https://pub.dev/packages/pdf), [printing](https://pub.dev/packages/printing). Package compatibility with the chosen pinned SDK must be proven by a build, not assumed.
 
 ## Code organization
 
@@ -36,7 +36,7 @@ lib/
     theme.dart
     translations.dart
   core/
-    database/
+    api/
     session/
     money/
     printing/
@@ -55,23 +55,25 @@ lib/
 test/
 integration_test/
 assets/
-  database/
   fonts/ 
 windows/
 android/
+server/
+  BusinessLite.Api/
+  BusinessLite.Tests/
 ```
 
-For a normal feature: product_page.dart, product_controller.dart, product_repository.dart, product.dart, and a feature binding when routing needs it. Add a small service only for shared/transactional business rules. View displays state and forwards events; controller validates presentation input, invokes operations, handles loading/errors/focus; repository executes scoped SQL; service calculates and owns a unit of work. Use GetPage/Bindings and GetxController/Obx or GetBuilder selectively. Dispose feature controllers on departure/business switch; do not make cart/user controllers global permanent singletons. Keep a single application session and database service, pass immutable business/location/user context to every write, and check that context again before commit. GetX is not a financial or permission engine.
+For a normal feature: product_page.dart, product_controller.dart, product_repository.dart, product.dart, and a feature binding when routing needs it. Add a small service only for shared/transactional business rules. View displays state and forwards events; controller validates presentation input, invokes operations, handles loading/errors/focus; Flutter repository calls scoped API endpoints; backend service calculates and owns the database transaction. Use GetPage/Bindings and GetxController/Obx or GetBuilder selectively. Dispose feature controllers on departure/business switch; do not make cart/user controllers global permanent singletons. Keep a single app session and API client. Server derives authenticated user and validates authorized business/location against the request before each write and commit. GetX is not a financial or permission engine.
 
-No API server, microservices, cloud account, event bus, message queue, generic repository, duplicate DTO/entity layers, code generator, or extra database tables without demonstrated need. No secondary WinForms/WPF/Dart applications in this repo. Avoid adding a second state-management framework. Do not place SQL or payment arithmetic in widget build methods.
+One backend API is necessary for shared live data. No microservices, extra worker, event bus, message queue, generic repository, multiple ORM stacks, duplicate financial engines, code generator, or extra database tables without demonstrated need. No secondary WinForms/WPF/Dart applications in this repo. Avoid adding a second state-management framework. Do not place SQL or payment arithmetic in widget build methods.
 
 ## Ordered implementation
 
 | Phase | Deliverable | Acceptance before advancing |
 | --- | --- | --- |
 | 0 | Documentation and reference inventory | All four documents reviewed; decisions listed; no application code |
-| 1 | Windows + Android feasibility | Build/launch offline on both, actual SQLite read/write and exact arithmetic; basic desktop/mobile layouts; verify PDF and printer behavior separately; no real shop data |
-| 2 | Database foundation | Fresh schema, constraints, seed units, transactions, version checks, business isolation; backup rules |
+| 1 | Windows + Android feasibility | Build/launch both clients against one isolated API; concurrent writes and exact arithmetic; basic desktop/mobile layouts; verify PDF/printing and disconnected recovery; no real shop data |
+| 2 | Database foundation | Fresh server schema, constraints, seeded units, authenticated API, transaction scope, concurrency and backup rules |
 | 3 | Installation, sign-in, business setup | Safe developer commissioning, owner sign-in, shop type/module selection, one location, role checks |
 | 4 | Shared UI shell | Navigation, theme, forms, keyboard, Hindi/English, responsive desktop and mobile layouts |
 | 5 | Product/Unit/Category | Simple form, optional packaging/barcode/photo; search, price history, deactivation; 50k catalogue test |
@@ -83,7 +85,7 @@ No API server, microservices, cloud account, event bus, message queue, generic r
 | 11 | Cash book/closing | Opening cash, cash-only in/out, expenses, expected/actual/difference, historical business-date rules |
 | 12 | Reports | Sales, stock, outstanding, cash and reliable profit; fixed A4/80mm templates with consistent headers |
 | 13 | Optional branches/modules | Dependency checks, branch scope, stock dispatch/receipt; disabled features not queried or accessible |
-| 14 | Production licence, recovery, installer | Device-bound signed licence, expiry, safe backup/restore, signed offline installation and update |
+| 14 | Production licence, recovery, installer | Approved shared-product licence, expiry, secure pairing/auth, server backup/restore and signed Windows/Android installation/update |
 | 15 | Pilot acceptance | Real 4 GB PC and Android device, actual scanner/printer, low-literacy cashier rehearsal, full-year synthetic transactions, release decision |
 
 Phases 1–15 are planned, not complete. Release the smallest usable billing-only product first only when its required safety and installer/physical gates pass; do not advertise the rest until tested. The full retail variant follows without duplicating its core.
@@ -91,8 +93,8 @@ Phases 1–15 are planned, not complete. Release the smallest usable billing-onl
 ## Decisions that must not be guessed
 
 - GST and fiscal compliance require separately approved India scope; no claim of compliant tax invoices before that review.
-- **Open product decision:** whether the mobile and PC apps operate independently, share one shop on the local network, or sync across internet/offline devices. Do not implement sync or claim shared stock until approved. Multi-PC shared stock, online/offline synchronization, live UPI settlement verification, restaurant tables/KOT, batches/expiry, clothing variants, serial/warranty and battery-specific commission/old-battery payout are out of initial scope.
+- **Confirmed:** same live data in Windows and Android. **Open:** same-shop LAN (works without internet while server is reachable) or internet-hosted access from anywhere. Separate offline posting/sync is not approved. Live UPI settlement verification, restaurant tables/KOT, batches/expiry, clothing variants, serial/warranty and battery-specific commission/old-battery payout are out of initial scope.
 - Confirm currency/rounding policies beyond INR, operator cost visibility, role permissions and any optional advanced module separately. Existing WPF INR full-cash round-off policy is the parity reference; do not silently change it.
-- Flutter proof must resolve Windows printer behavior, offline app size/startup/RAM, signed licence compatibility and secure provisioning. If those fail, stop before a full rewrite rather than weakening safeguards.
+- Flutter proof must resolve Windows printer behavior, app size/startup/RAM, signed licence policy for both clients and secure provisioning. If those fail, stop before a full rewrite rather than weakening safeguards.
 
 Branch rule: main stays stable; all design/feature changes in development. One coherent commit per workflow; review code and exact commit's tests before progressing.
