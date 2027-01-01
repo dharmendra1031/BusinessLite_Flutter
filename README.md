@@ -1,6 +1,6 @@
 # BusinessLite Flutter
 
-Offline-first desktop software for small businesses. Flutter targets Windows desktop and Android mobile from the same codebase, with desktop/mobile layouts. Independent offline data initially; shared shop data across devices requires an explicit synchronization decision.
+Software for small businesses with a Flutter/GetX Windows desktop and Android mobile app. Both clients use the same live shop data via one authoritative API and database. Hosting location (shop LAN or internet) and behaviour when disconnected are separate decisions; no independent financial writes.
 
 ## Branches
 
