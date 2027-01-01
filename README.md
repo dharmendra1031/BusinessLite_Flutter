@@ -1,6 +1,6 @@
 # BusinessLite Flutter
 
-Offline-first desktop software for small businesses. Flutter Windows is the initial target; mobile support can follow once the desktop workflows are verified.
+Offline-first desktop software for small businesses. Flutter targets Windows desktop and Android mobile from the same codebase, with desktop/mobile layouts. Independent offline data initially; shared shop data across devices requires an explicit synchronization decision.
 
 ## Branches
 
@@ -20,4 +20,4 @@ The existing BusinessLite WPF project remains separate and unchanged. No existin
 3. [Screens and UX](docs/03-SCREENS-AND-UX.md)
 4. [Testing and release](docs/04-TESTING-AND-RELEASE.md)
 
-Planning only. No runnable Flutter application or completed tests yet. Next: review the documents, then implement the Windows feasibility proof.
+Planning only. No runnable Flutter application or completed tests yet. Next: review the documents, then implement Windows and Android feasibility proofs.
