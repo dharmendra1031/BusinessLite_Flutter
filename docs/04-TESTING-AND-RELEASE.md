@@ -1,0 +1,70 @@
+# Test plan and definition of done
+
+No real customer databases, payment accounts or private keys in tests. Test fixtures synthetic and isolated. All application tests remain pending until implemented. Existing WPF CI is evidence for the reference only, not Flutter.
+
+## Phase 1 proof: do before full build
+
+1. Windows x64 machine/runner: install pinned Flutter stable and Visual Studio C++ desktop build tools; flutter doctor -v, flutter analyze/test, flutter build windows, launch released folder with network disconnected. Record SDK/toolchain, executable size, cold/warm startup and process memory.
+2. Real SQLite using selected package: strict schema, bound parameters, foreign keys, rollback, single-authoritative writes, integer exact money, corrupt/missing DB safe handling. Build/launch on a clean isolated data directory.
+3. One fixed sample A4/80mm PDF using packaged fonts; Windows driver and default printer behavior. Before treating printing as complete test actual 80mm USB/thermal and A4 hardware, paper size, 20 receipts and offline/reprint failure.
+4. Benchmark on available Windows CI and a physical 4GB PC separately. Target proposed, not measured: responsive operator input and search p95 ≤ 250ms with 50k product listings, no long stalls on save, first useful window ≤ 5s cold on representative SSD. Record measured values and agree adjustments before release; compare with existing WPF reference under identical hardware/data, not marketing claims.
+5. Check licence compatibility feasibility, signed offline request and device key protection; if pure Dart cannot preserve the verified existing security contract, evaluate smallest Windows native boundary, not a second application/business engine. No dummy production licence or broad developer bypass.
+
+## Test layers
+
+- Pure Dart tests for money rounding, exact conversions, pricing, allocations, due, refund and cash rules (boundary conditions, generated deterministic cases).
+- Real temporary SQLite tests for every posting: assert exact rows, quantities, costs, paid/due, cash, voucher numbering, transaction rollback, idempotency; independent expected results, not identical production formula copied into assertion.
+- GetX controller/widget tests for visible validation, state, disabled modules, loading and errors, focus, keyboard, screen sizes.
+- Desktop integration via Flutter integration_test on Windows: input actual fields, save, reopen history, verify persisted result and printed PDF; not screenshots alone. Windows CI uses disposable databases.
+- Physical machine acceptance: real cashier/owner, scanner, printer, low memory, Windows install/update/backup/restore offline. CI cannot certify physical hardware.
+
+## Core acceptance matrix
+
+| ID | Scenario | Must prove |
+| --- | --- | --- |
+| P01 | Name/PCS/price only, optional fields blank | One product, no dummy stock or category |
+| P02 | 1 BOX=12 PCS and 1 BAG=50 KG; 2kg sale | Exact base ticks, valid per-unit rate; no duplicate stock |
+| P03 | Decimal KG vs fractional PCS, leading-zero barcode, duplicate code | Correct validation; no wrong item auto-add |
+| P04 | Price/used-unit changes, same item two rates | Old invoice unchanged, incompatible cart lines separate |
+| S01 | Exact cash, larger note, UPI, Cash+UPI | Paid/change and cash-only drawer |
+| S02 | Credit, part Cash, part UPI, split+credit | Correct named party and residual, no fake receipt |
+| S03 | Multi-product and mixed units, discount when enabled | Header sum, quantities, rounding |
+| S04 | Concurrent/double click, repeated request key | One invoice/payment/movement, same payload returns prior number |
+| S05 | Crash before commit, after commit, print failure or unknown response | Rollback or recover exact prior invoice; no duplicate money |
+| S06 | ₹x.00/.49/.50/.99, low value, non-cash | Reference round-off applied only when eligible; refund reconciles |
+| C01 | Later customer collection, multiple invoices, split payment if allowed | Allocation ceilings, ledger, drawer, no new sales |
+| C02 | Anonymous credit, overpayment, inactive party | Rejection without data change |
+| I01 | Billing-only / tracked vs untracked item | Disabled modules skipped, no negative tracked stock |
+| I02 | Opening, adjustment, sale, purchase, return | Exact quantity, source links, valuation and unknown cost |
+| I03 | Two businesses/branches, stale session | No cross-scope access; correct stock/numbering |
+| B01 | Cash/UPI/credit purchase and supplier payment | Stock, payable, tender, price revision atomic |
+| B02 | Partial PO receipt & purchase return when enabled | Cannot over-receive or double return |
+| R01 | Partial/full return after credit or split sale | Original untouched, debt reduction, refund allocation, correct restock |
+| R02 | Return after midnight / different day, wrong branch | Correct business date; old closing preserved; no wrong-location restock |
+| R03 | Exchange equal/extra/less amount | Linked documents, exact net settlement, no duplicate stock |
+| D01 | Opening cash, sale/refund, Cash In/Out, expense, close | Expected vs counted/variance; UPI excluded |
+| D02 | Backdated expense/late correction | Selected business day and visible closing revision, audit |
+| F01 | Daily/month/year sales, inventory, due, profit | Independent SQL totals, only posted data, unknown cost explicit |
+| F02 | A4/80mm long product names, Hindi/English, dates, reprint | Accurate typed dataset/template, no second posting |
+| A01 | Role bypass, disabled module direct access, wrong business | Deny service operation, no stale session writes |
+| A02 | Tampered/expired/wrong-device licence, invalid clock, test mode release | No unauthorized posting; permitted read/recovery only |
+| Z01 | Backup while active, corrupted backup, restore and restart | Verified staging and integrity, no original data loss |
+| Z02 | Signed offline install/update/repair/uninstall as normal user | No overwrite or reset data/licence, no test tools/secrets shipped |
+| V01 | 50k products, 365 days varied transactions, real Windows UI | Reconcile all sale/stock/tender/due/cash and sample real UI records |
+| V02 | Untrained operator completes scenarios using mouse and keyboard | Record screenshots, clicks/time/errors; fix recurring confusion |
+
+For all no-op/rejection cases also assert next sequence and untouched business state. Extend matrix when adding a feature. Full year synthetic volume is not a human usability or physical hardware test.
+
+## Build and release discipline
+
+One small coherent change, normal developer names and only necessary files. On each development PR/push run formatting, analyzer, unit and SQLite tests, Windows smoke and release build when relevant. Pin SDK and application lockfile; no generated logs/PDF/database backups, secrets, .env or private keys tracked. Include package/license review, supported Windows prerequisites, signed installer and executable, offline repair/update, backup verification. Bundle required DLLs/data/native dependencies; an EXE without its adjacent files is not an installer. Physical acceptance (4GB RAM, scanner, thermal printer) must be witnessed and recorded before public release. Never switch main or deploy automatically from CI. No claim of finished features based only on source, docs or green build.
+
+Start test evidence per commit: what source changed, exact tests and actual outcomes, unresolved failures and physical-only checks. If no one tested an operator flow, mark pending and do not invent a pass.
+
+## Reference documents
+
+- [WPF current source](https://github.com/dharmendra1031/BusinessLite/tree/82cf817baa72563823dc5c5dc2529c9409c4b73a)
+- [WPF cash round-off release gate](https://github.com/dharmendra1031/BusinessLite/blob/82cf817baa72563823dc5c5dc2529c9409c4b73a/docs/CASH-ROUND-OFF-RELEASE-GATE.md)
+- [WPF low-literacy acceptance](https://github.com/dharmendra1031/BusinessLite/blob/82cf817baa72563823dc5c5dc2529c9409c4b73a/docs/LOW-LITERACY-CLIENT-UX-ACCEPTANCE-V1.md)
+- [Flutter Windows build and distribution](https://docs.flutter.dev/platform-integration/windows/building)
+- [Flutter integration testing](https://docs.flutter.dev/testing/integration-tests)
