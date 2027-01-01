@@ -2,10 +2,10 @@
 
 No real customer databases, payment accounts or private keys in tests. Test fixtures synthetic and isolated. All application tests remain pending until implemented. Existing WPF CI is evidence for the reference only, not Flutter.
 
-## Phase 1 proof: do before full build
+## Phase 1 proof: do before full build on Windows and Android
 
 1. Windows x64 machine/runner: install pinned Flutter stable and Visual Studio C++ desktop build tools; flutter doctor -v, flutter analyze/test, flutter build windows, launch released folder with network disconnected. Record SDK/toolchain, executable size, cold/warm startup and process memory.
-2. Real SQLite using selected package: strict schema, bound parameters, foreign keys, rollback, single-authoritative writes, integer exact money, corrupt/missing DB safe handling. Build/launch on a clean isolated data directory.
+2. Android emulator and physical-device proof: build APK, launch offline, use the same schema and transaction tests; verify responsive layout, keyboard/IME, file selection and camera barcode if enabled. Real SQLite using selected package: strict schema, bound parameters, foreign keys, rollback, single-authoritative writes, integer exact money, corrupt/missing DB safe handling. Build/launch on a clean isolated data directory.
 3. One fixed sample A4/80mm PDF using packaged fonts; Windows driver and default printer behavior. Before treating printing as complete test actual 80mm USB/thermal and A4 hardware, paper size, 20 receipts and offline/reprint failure.
 4. Benchmark on available Windows CI and a physical 4GB PC separately. Target proposed, not measured: responsive operator input and search p95 ≤ 250ms with 50k product listings, no long stalls on save, first useful window ≤ 5s cold on representative SSD. Record measured values and agree adjustments before release; compare with existing WPF reference under identical hardware/data, not marketing claims.
 5. Check licence compatibility feasibility, signed offline request and device key protection; if pure Dart cannot preserve the verified existing security contract, evaluate smallest Windows native boundary, not a second application/business engine. No dummy production licence or broad developer bypass.
@@ -15,7 +15,7 @@ No real customer databases, payment accounts or private keys in tests. Test fixt
 - Pure Dart tests for money rounding, exact conversions, pricing, allocations, due, refund and cash rules (boundary conditions, generated deterministic cases).
 - Real temporary SQLite tests for every posting: assert exact rows, quantities, costs, paid/due, cash, voucher numbering, transaction rollback, idempotency; independent expected results, not identical production formula copied into assertion.
 - GetX controller/widget tests for visible validation, state, disabled modules, loading and errors, focus, keyboard, screen sizes.
-- Desktop integration via Flutter integration_test on Windows: input actual fields, save, reopen history, verify persisted result and printed PDF; not screenshots alone. Windows CI uses disposable databases.
+- Desktop integration via Flutter integration_test on Windows: input actual fields, save, reopen history, verify persisted result and printed PDF; not screenshots alone. Windows and Android CI use disposable databases; physical Android receipt printing is a separate acceptance gate.
 - Physical machine acceptance: real cashier/owner, scanner, printer, low memory, Windows install/update/backup/restore offline. CI cannot certify physical hardware.
 
 ## Core acceptance matrix
@@ -57,7 +57,7 @@ For all no-op/rejection cases also assert next sequence and untouched business s
 
 ## Build and release discipline
 
-One small coherent change, normal developer names and only necessary files. On each development PR/push run formatting, analyzer, unit and SQLite tests, Windows smoke and release build when relevant. Pin SDK and application lockfile; no generated logs/PDF/database backups, secrets, .env or private keys tracked. Include package/license review, supported Windows prerequisites, signed installer and executable, offline repair/update, backup verification. Bundle required DLLs/data/native dependencies; an EXE without its adjacent files is not an installer. Physical acceptance (4GB RAM, scanner, thermal printer) must be witnessed and recorded before public release. Never switch main or deploy automatically from CI. No claim of finished features based only on source, docs or green build.
+One small coherent change, normal developer names and only necessary files. On each development PR/push run formatting, analyzer, unit and SQLite tests, Windows smoke and release build when relevant. Pin SDK and application lockfile; no generated logs/PDF/database backups, secrets, .env or private keys tracked. Include package/license review, supported Windows prerequisites, signed installer and executable, offline repair/update, backup verification. Bundle required DLLs/data/native dependencies; an EXE without its adjacent files is not an installer. Physical acceptance (4GB Windows RAM, Android phone, scanner, thermal printer) must be witnessed and recorded before public release. Never switch main or deploy automatically from CI. No claim of finished features based only on source, docs or green build.
 
 Start test evidence per commit: what source changed, exact tests and actual outcomes, unresolved failures and physical-only checks. If no one tested an operator flow, mark pending and do not invent a pass.
 
