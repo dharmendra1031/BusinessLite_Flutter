@@ -1,10 +1,10 @@
 # Screen and UI specification
 
-Goal: one premium, quiet, readable Windows desktop product, familiar to a cashier with limited literacy. Anwaar Babjee's simple operator flow is the reference, not its entire industry-specific form. Hindi and English are first-class; short recognizable labels and icons with text, never color alone. No duplicate navigation or unnecessary forms.
+Goal: one premium, quiet, readable Windows desktop and mobile product, familiar to a cashier with limited literacy. Anwaar Babjee's simple operator flow is the reference, not its entire industry-specific form. Hindi and English are first-class; short recognizable labels and icons with text, never color alone. No duplicate navigation or unnecessary forms.
 
 ## Visual system
 
-Use a common dark navy sidebar, neutral light content, high-contrast text, large primary money amounts, restrained status colors and the same button style, field height, spacing, typography and footer in every screen. Standard Flutter Material controls; one theme, no custom design framework. 44px-ish touch targets for frequent actions, readable grid cells, visible focus and disabled explanation. At 1024×768, 1366×768 and common DPI, no clipped totals, no two nested vertical scrolls. Use one content scroll, fixed save/payment footer, responsive catalogue/cart. Keyboard scan/search and visible selection; Enter advances, arrows navigate, Esc closes popup, F2 search/F8 pay where safe. Never intercept text input or make Enter post twice. Screen-reader labels, focus restore and tab order tested. Optional fields marked optional; mandatory only when truly required. Hindi/English textual labels; user need not memorize shortcuts.
+Use a common dark navy sidebar, neutral light content, high-contrast text, large primary money amounts, restrained status colors and the same button style, field height, spacing, typography and footer in every screen. Standard Flutter Material controls; one theme, no custom design framework. 44px-ish touch targets for frequent actions, readable grid cells, visible focus and disabled explanation. At 1024×768, 1366×768 and common DPI, and on narrow Android phone screens, no clipped totals or nested vertical scrolls. Phone navigation uses a compact task list or drawer, not a full desktop sidebar. Use one content scroll, fixed save/payment footer, responsive catalogue/cart. Keyboard scan/search and visible selection; Enter advances, arrows navigate, Esc closes popup, F2 search/F8 pay where safe. Never intercept text input or make Enter post twice. Screen-reader labels, focus restore and tab order tested. Optional fields marked optional; mandatory only when truly required. Hindi/English textual labels; user need not memorize shortcuts.
 
 ## Screen catalogue
 
@@ -46,7 +46,7 @@ Base stock unit default PCS; KG, LTR, MTR, CUP and other configured standard uni
 
 ## POS layout and payment
 
-Left: searchable catalogue, optional category/fast-seller tiles, keyboard scanner entry. Right: cart table with product, unit, qty, price, authorized discount, line total and remove. Bottom: large payable, quantity/item count, payment entry. For a smaller window use catalogue/cart tabs, sticky total. A simple sale: item selection then one Pay/Save & Print action for exact cash; no unnecessary confirmation. If cash amount entered, show change; not revenue. Payment popup labels:
+Left: searchable catalogue, optional category/fast-seller tiles, keyboard scanner entry. Right: cart table with product, unit, qty, price, authorized discount, line total and remove. Bottom: large payable, quantity/item count, payment entry. For a smaller desktop window use catalogue/cart tabs and sticky total. On phones, show catalogue/search and a sticky cart summary; tap to open cart/payment, preserving the same prices, quantity and posting contract. Use numeric keyboards for quantities/amounts and validate optional camera barcode scan separately. A simple sale: item selection then one Pay/Save & Print action for exact cash; no unnecessary confirmation. If cash amount entered, show change; not revenue. Payment popup labels:
 
 - CASH (default exact payable), UPI (actual confirmation), उधार (only when enabled).
 - Mixed opens Cash/UPI fields and auto computes बाकी. If any remainder, clearly show named customer selection and due.
