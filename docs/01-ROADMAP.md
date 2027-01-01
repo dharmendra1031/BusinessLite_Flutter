@@ -14,7 +14,8 @@ Keep the existing WPF application and its database intact. Reference its current
 | --- | --- |
 | Desktop and mobile | Flutter stable; Windows x64 with standard runner and Android with standard host. Shared services with separate responsive layouts |
 | UI/state | GetX for routes, feature controller lifecycle, bindings and reactive presentation; standard Flutter Material widgets/theme |
-| Backend | Proposed ASP.NET Core Web API, one conventional application; reuse tested C# business logic from WPF where compatible, not the WPF UI |\n| Database | Single authoritative DB behind API; SQLite on a single local server or SQL Server for central hosted deployment, decision follows hosting and concurrency requirements. Clients do not connect directly to DB |
+| Backend | Proposed ASP.NET Core Web API, one conventional application; reuse tested C# business logic from WPF where compatible, not the WPF UI |
+| Database | Single authoritative DB behind API; SQLite on a single local server or SQL Server for central hosted deployment, decision follows hosting and concurrency requirements. Clients do not connect directly to DB |
 | Business rules | Authoritative C# services independent of controllers and UI; Flutter uses API results/quotes and light presentation formatting, not a second financial engine |
 | Documents | Fixed Dart PDF templates and typed print DTOs, evaluated with pdf + printing; no runtime RDLC manipulation or embedded .NET report engine |
 | Files | Authorized backend storage; client local cache/preferences only, one verified server backup |
